@@ -111,6 +111,8 @@
     'a voz do brasil': { capa: '/img/programas/voz-do-brasil-capa.webp', arte: '/img/programas/voz-do-brasil.webp' },
   };
   const artePrograma = (s) => (s && ARTE_PROGRAMA[norm(s.programa)]) || null;
+  // Capa do player quando a música não tem capa própria: arte do site, senão a "Arte do programa" do painel.
+  const capaDoPrograma = (s) => { const a = artePrograma(s); return (a && a.capa) || (s && s.imagem) || null; };
 
   function avatarLogo() { return '<span class="avatar logo"><img src="/img/logo-mark.webp" alt="" width="64" height="64"></span>'; }
 
@@ -301,6 +303,7 @@
       navigator.mediaSession.metadata = new MediaMetadata({
         title: titulo || NOME, artist: artista || 'Você ouve, você gosta!', album: NOME,
         artwork: musicaAtual && musicaAtual.capa && musicaAtual.t === titulo ? [{ src: musicaAtual.capa, sizes: '600x600' }]
+          : capaDoPrograma(programaAgora().atual) ? [{ src: capaDoPrograma(programaAgora().atual) }]
           : [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }],
       });
     } catch (e) { /* ignora */ }
@@ -375,8 +378,7 @@
     extra = extra || {};
     if (!titulo) {
       if (musicaAtual) { arquivar(musicaAtual); musicaAtual = null; }
-      const { atual } = programaAgora(), arte = artePrograma(atual);
-      mostrarCapa(arte ? { capa: arte.capa, t: atual.programa } : null);
+      mostrarCapa(null);
       modoPrograma();
       return;
     }
@@ -392,13 +394,15 @@
     mostrar('Tocando agora', titulo, artista || NOME);
   }
 
-  /* Capa da música (Apple Music/Deezer, achada pela plataforma). Sem capa segura: logo da Nova. */
+  /* Capa: a da música (Apple Music/Deezer, achada pela plataforma); sem ela, a do programa no ar; sem nenhuma, logo da Nova. */
   const LOGO_CAPA = '/img/logo-mark.webp';
   const capaImg = $('#pcCapa');
   capaImg.addEventListener('error', () => { if (!capaImg.src.endsWith(LOGO_CAPA)) { capaImg.src = LOGO_CAPA; capaImg.closest('.pc-capa').classList.remove('com-capa'); } });
   let capaMostrada = null;
   function mostrarCapa(m) {
-    const capa = (m && m.capa) || null;
+    const programa = programaAgora().atual;
+    const daMusica = (m && m.capa) || null;
+    const capa = daMusica || capaDoPrograma(programa);
     const link = $('#npLink');
     if (m && m.link) {
       link.href = m.link;
@@ -408,7 +412,7 @@
     if (capa !== capaMostrada) {
       capaMostrada = capa;
       capaImg.src = capa || LOGO_CAPA;
-      capaImg.alt = capa ? (m.id ? 'Capa de ' : '') + m.t : '';
+      capaImg.alt = daMusica ? (m.id ? 'Capa de ' : '') + m.t : capa ? 'Arte do programa ' + programa.programa : '';
       capaImg.closest('.pc-capa').classList.toggle('com-capa', !!capa);
       const disco = $('.mini-disco');
       if (disco) { disco.classList.toggle('com-capa', !!capa); disco.style.backgroundImage = capa ? 'url("' + capa.replace(/"/g, '') + '")' : ''; }
@@ -1114,7 +1118,8 @@
     for (const p of progs) {
       for (const [chave, dia] of [['semana', '1'], ['sabado', '6'], ['domingo', '0']]) {
         if (!String(p.dias).includes(dia)) continue;
-        out[chave].push({ inicio: p.inicio, fim: p.fim === '00:00' ? '24:00' : p.fim, programa: p.nome, descricao: p.descricao || '', apresentadores: p.locutores || [] });
+        out[chave].push({ inicio: p.inicio, fim: p.fim === '00:00' ? '24:00' : p.fim, programa: p.nome, descricao: p.descricao || '', apresentadores: p.locutores || [],
+          imagem: p.imagem && /^\/img\/\d+$/.test(p.imagem) ? PLATAFORMA + p.imagem : '' });
       }
     }
     return out;
