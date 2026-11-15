@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nova FM 87,5 | Ouça ao vivo, peça sua música e baixe o app</title>
+<meta name="description" content="Ouça a Nova FM 87,5 ao vivo, peça sua música pelo WhatsApp, baixe o app e acompanhe promoções e notícias de São Bento do Sul.">
+<meta name="theme-color" content="#081634">
+<link rel="canonical" href="https://novafmsbs.com.br/links">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nova FM 87,5">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Nova FM 87,5 — Você ouve, você gosta!">
+<meta property="og:description" content="Ouça ao vivo, peça sua música e baixe o app da Nova.">
+<meta property="og:url" content="https://novafmsbs.com.br/links">
+<meta property="og:image" content="https://novafmsbs.com.br/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --laranja:#FF8A1D; --rosa:#FF4D9D; --roxo:#7A5FFF; --azul:#2EA6FF; --verde:#22DD6E;
+  --grad-anel:conic-gradient(from 0deg,#FF8A1D,#FF4D4D,#7A5FFF,#2EA6FF,#FF8A1D);
+  --bg:#081634; --bg-2:#0b1d42; --sup:rgba(255,255,255,.05); --sup-2:rgba(255,255,255,.09);
+  --linha:rgba(255,255,255,.1); --txt:#F4F7FD; --txt-2:#A9B6CF; --no-ar:#CF2E3B;
+  --fonte:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;font-family:var(--fonte);color:var(--txt);background:
+  radial-gradient(120% 60% at 50% -10%,rgba(61,123,255,.28),transparent 60%),
+  radial-gradient(80% 40% at 100% 100%,rgba(255,77,157,.12),transparent 70%),var(--bg);
+  -webkit-font-smoothing:antialiased;line-height:1.4}
+a{color:inherit;text-decoration:none}
+svg{width:22px;height:22px;fill:currentColor;flex:none}
+.pagina{max-width:480px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+
+/* topo */
+.topo{text-align:center}
+.anel{width:112px;height:112px;margin:0 auto 14px;border-radius:50%;padding:3px;background:var(--grad-anel)}
+.anel span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#050b1c;overflow:hidden}
+.anel img{width:96%;height:auto}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.slogan{margin-top:4px;color:var(--txt-2);font-size:15px;font-weight:500}
+.slogan b{color:var(--laranja);font-weight:700}
+
+/* player */
+.player{margin-top:22px;display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(61,123,255,.18),rgba(122,95,255,.1));border:1px solid var(--linha);
+  box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.capa{position:relative;width:64px;height:64px;flex:none;border-radius:50%;overflow:hidden;background:#050b1c;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+.capa img{width:100%;height:100%;object-fit:cover}
+.capa img.logo{object-fit:contain;padding:8px}
+.meta{flex:1;min-width:0}
+.ao-vivo{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:99px;background:var(--no-ar);
+  color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em}
+.ao-vivo i{width:6px;height:6px;border-radius:50%;background:#fff}
+.tocando .ao-vivo i{animation:pulso 1.4s infinite}
+@keyframes pulso{50%{opacity:.3}}
+.meta b{display:block;margin-top:6px;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span.art{display:block;color:var(--txt-2);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.play{width:56px;height:56px;flex:none;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:#1a0d00;background:var(--laranja);box-shadow:0 8px 22px rgba(255,138,29,.45);transition:transform .15s}
+.play:active{transform:scale(.94)}
+.play:focus-visible,.link:focus-visible,.credito:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.play svg{width:26px;height:26px}
+.play .ic-pause,.tocando .play .ic-play{display:none}
+.tocando .play .ic-pause{display:block}
+.carregando .play svg{display:none}
+.carregando .play::after{content:"";width:22px;height:22px;border-radius:50%;border:3px solid rgba(26,13,0,.25);border-top-color:#1a0d00;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.erro-player{margin-top:8px;text-align:center;color:#ff9c9c;font-size:13px}
+
+/* links */
+.links{margin-top:18px;display:grid;gap:10px}
+.link{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:16px;
+  background:var(--sup);border:1px solid var(--linha);transition:background .15s,transform .15s}
+.link:hover{background:var(--sup-2)}
+.link:active{transform:scale(.985)}
+.link .ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--sup-2);color:var(--c,var(--txt))}
+.link .txt{flex:1;min-width:0}
+.link .txt b{display:block;font-size:16px;font-weight:700}
+.link .txt small{display:block;color:var(--txt-2);font-size:13.5px}
+.link .seta{width:18px;height:18px;opacity:.5}
+.link.destaque{background:linear-gradient(135deg,#25D366,#16a34a);border-color:transparent;color:#04220f}
+.link.destaque .ic{background:rgba(255,255,255,.25);color:#04220f}
+.link.destaque small{color:rgba(4,34,15,.75)}
+.link.destaque .seta{opacity:.7}
+
+/* crédito */
+.credito{margin-top:28px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;
+  border:1px dashed rgba(198,241,53,.35);background:rgba(198,241,53,.05)}
+.credito img{width:36px;height:36px;flex:none;border-radius:9px}
+.credito p{flex:1;font-size:13.5px;color:var(--txt-2)}
+.credito p b{color:var(--txt);font-weight:700}
+.credito .seta{width:18px;height:18px;color:#C6F135}
+.rodape{margin-top:16px;text-align:center;color:var(--txt-2);font-size:12.5px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm-5-2a1 1 0 1 1 0 2h-2a2 2 0 0 1 2-2zM9 5a2 2 0 0 1 2 2H9a1 1 0 0 1 0-2zM5 9h6v2H5zm1 4h5v6H6zm7 6v-6h5v6zm6-8h-6V9h6z"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm-2 8v9h14v-9zm0-2h14V6H5zm2 4h4v4H7z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 4h13a1 1 0 0 1 1 1v3h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zm1 2v12h12V6zm14 4v8a.5.5 0 0 0 0 0V10zM7 8h8v3H7zm0 5h8v1.6H7zm0 2.8h5v1.6H7z"/></symbol>
+  <symbol id="i-megafone" viewBox="0 0 24 24"><path d="M19 3a1 1 0 0 1 1 1v14a1 1 0 0 1-1.6.8L14 15.5H9.6l.9 4.2a1 1 0 0 1-1 1.3H7.4a1 1 0 0 1-1-.8L5.3 15.4A4 4 0 0 1 6 7.5h8l4.4-4.3A1 1 0 0 1 19 3zm-1 3.4-3.3 3.2a1 1 0 0 1-.7.4H6a2 2 0 0 0 0 4h8a1 1 0 0 1 .6.2l3.4 2.6zM21.5 9h1v4h-1z"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm2.9 11H9.1c.2 2.6 1.2 4.9 2.9 6.6 1.7-1.7 2.7-4 2.9-6.6zm5 0h-3c-.2 2.4-.9 4.6-2.1 6.4a8 8 0 0 0 5.1-6.4zm-12.8 0h-3a8 8 0 0 0 5.1 6.4C8 17.6 7.3 15.4 7.1 13zm7.8-2C14.7 8.4 13.7 6.1 12 4.4 10.3 6.1 9.3 8.4 9.1 11zm-7.8 0c.2-2.4.9-4.6 2.1-6.4A8 8 0 0 0 4.1 11zm12.8 0h3a8 8 0 0 0-5.1-6.4c1.2 1.8 1.9 4 2.1 6.4z"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M9.3 5.3 15.9 12l-6.6 6.7-1.4-1.4 5.2-5.3-5.2-5.3z"/></symbol>
+</svg>
+
+<main class="pagina">
+  <header class="topo">
+    <div class="anel"><span><img src="/img/logo-nova.webp" width="760" height="474" alt="Nova FM 87,5"></span></div>
+    <h1>Nova FM 87,5</h1>
+    <p class="slogan">São Bento do Sul · <b>Você ouve, você gosta!</b></p>
+  </header>
+
+  <section class="player" id="player" aria-label="Ouvir a Nova ao vivo">
+    <div class="capa"><img id="capa" class="logo" src="/img/logo-mark.webp" alt="" width="64" height="64"></div>
+    <div class="meta" aria-live="polite">
+      <span class="ao-vivo"><i></i>AO VIVO</span>
+      <b id="titulo">Nova FM 87,5</b>
+      <span class="art" id="artista">Toque no play para ouvir</span>
+    </div>
+    <button class="play" id="play" type="button" aria-label="Ouvir ao vivo">
+      <svg class="ic-play"><use href="#i-play"/></svg><svg class="ic-pause"><use href="#i-pause"/></svg>
+    </button>
+  </section>
+  <p class="erro-player" id="erroPlayer" hidden>A rádio não respondeu agora. Toque no play para tentar de novo.</p>
+
+  <nav class="links" aria-label="Links da Nova">
+    <a class="link destaque" href="https://wa.me/554736335401?text=Ol%C3%A1%2C%20Nova%20FM!%20Quero%20pedir%20uma%20m%C3%BAsica%3A%20" target="_blank" rel="noopener">
+      <span class="ic"><svg><use href="#i-wa"/></svg></span>
+      <span class="txt"><b>Peça sua música</b><small>Fale com o estúdio pelo WhatsApp</small></span>
+      <svg class="seta"><use href="#i-seta"/></svg>
+    </a>
+    <a class="link" href="/app" style="--c:var(--laranja)">
+      <span class="ic"><svg><use href="#i-down"/></svg></span>
+      <span class="txt"><b>Baixe o app da Nova</b><small>Ouça com a tela bloqueada e ganhe prêmios</small></span>
+      <svg class="seta"><use href="#i-seta"/></svg>
+    </a>
+    <a class="link" href="/#promocoes" style="--c:var(--rosa)">
+      <span class="ic"><svg><use href="#i-gift"/></svg></span>
+      <span class="txt"><b>Promoções</b><small>Veja o que está valendo e participe</small></span>
+      <svg class="seta"><use href="#i-seta"/></svg>
+    </a>
+    <a class="link" href="/#programacao" style="--c:var(--azul)">
+      <span class="ic"><svg><use href="#i-agenda"/></svg></span>
+      <span class="txt"><b>Programação</b><small id="noAr">Programas e locutores da Nova</small></span>
+      <svg class="seta"><use href="#i-seta"/></svg>
+    </a>
+    <a class="link" href="https://portalnovafmsbs.com.br" target="_blank" rel="noopener" style="--c:var(--roxo)">
+      <span class="ic"><svg><use href="#i-news"/></svg></span>
+      <span class="txt"><b>Notícias da região</b><small>Portal Nova Mais</small></span>
+      <svg class="seta"><use href="#i-seta"/></svg>
+    </a>
+    <a class="link" href="/anuncie" style="--c:var(--verde)">
+      <span class="ic"><svg><use href="#i-megafone"/></svg></span>
+      <span class="txt"><b>Anuncie na Nova</b><small>Sua marca na rádio, no site e no app</small></span>
+      <svg class="seta"><use href="#i-seta"/></svg>
+    </a>
+    <a class="link" href="/">
+      <span class="ic"><svg><use href="#i-site"/></svg></span>
+      <span class="txt"><b>Site da Nova</b><small>novafmsbs.com.br</small></span>
+      <svg class="seta"><use href="#i-seta"/></svg>
+    </a>
+  </nav>
+
+  <a class="credito" href="https://agilizalabs.com.br/?utm_source=novafm&amp;utm_medium=links" target="_blank" rel="noopener">
+    <img src="/img/agiliza-labs.svg" alt="" width="36" height="36">
+    <p>Site, app e esta página feitos pela <b>Agiliza Labs</b>. Quer um assim para a sua empresa?</p>
+    <svg class="seta"><use href="#i-seta"/></svg>
+  </a>
+  <p class="rodape">© 2026 Nova FM 87,5 · <a href="/privacidade">Privacidade</a></p>
+</main>
+
+<audio id="audio" preload="none"></audio>
+<script>
+(() => {
+  'use strict';
+  const STREAM_DIRETO = 'https://radio.novafmsbs.com.br/stream';
+  const STREAM_MEDIDO = 'https://painel.novafmsbs.com.br/ouvir/novafm';
+  const TOCANDO = 'https://plataforma-radio.novafmsbs.workers.dev/api/r/novafm/app/tocando';
+  const LOGO = '/img/logo-mark.webp';
+  const $ = (id) => document.getElementById(id);
+  const audio = $('audio'), player = $('player'), erro = $('erroPlayer');
+  let stream = STREAM_MEDIDO, querTocar = false;
+
+  function estado(classe) {
+    player.classList.toggle('tocando', classe === 'tocando');
+    player.classList.toggle('carregando', classe === 'carregando');
+    $('play').setAttribute('aria-label', classe === 'tocando' ? 'Pausar' : 'Ouvir ao vivo');
+  }
+  function tocar() {
+    querTocar = true; erro.hidden = true; estado('carregando');
+    audio.src = stream + '?t=' + Date.now();   // sempre o ao vivo, nunca um trecho antigo
+    audio.play().catch(() => {});
+  }
+  function parar() {
+    querTocar = false; audio.pause(); audio.removeAttribute('src'); audio.load(); estado(null);
+  }
+  $('play').addEventListener('click', () => (querTocar ? parar() : tocar()));
+  audio.addEventListener('playing', () => estado('tocando'));
+  audio.addEventListener('waiting', () => querTocar && estado('carregando'));
+  audio.addEventListener('error', () => {
+    if (!querTocar) return;
+    if (stream !== STREAM_DIRETO) { stream = STREAM_DIRETO; tocar(); return; }   // endereço medido falhou: vai pelo direto
+    querTocar = false; estado(null); erro.hidden = false; stream = STREAM_MEDIDO;
+  });
+
+  const segura = (u) => (/^https:\/\//.test(u || '') ? u : null);
+  function atualizar() {
+    if (document.hidden && !querTocar) return;
+    fetch(TOCANDO, { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+      const m = (d && d.musica) || {};
+      const capa = $('capa');
+      if (m.title) {
+        $('titulo').textContent = m.title;
+        $('artista').textContent = m.artist || (d.programa ? 'No ar: ' + d.programa : 'Nova FM 87,5');
+      } else {
+        $('titulo').textContent = d.programa || 'Nova FM 87,5';
+        $('artista').textContent = querTocar ? 'Ao vivo' : 'Toque no play para ouvir';
+      }
+      const src = segura(m.capa) || LOGO;
+      if (capa.getAttribute('src') !== src) { capa.src = src; capa.classList.toggle('logo', src === LOGO); }
+      if (d.programa) $('noAr').textContent = 'No ar agora: ' + d.programa;
+      if ('mediaSession' in navigator && m.title) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: m.title, artist: m.artist || 'Nova FM 87,5', album: 'Nova FM 87,5',
+          artwork: [{ src: new URL(src, location.href).href, sizes: '512x512' }] });
+      }
+    }).catch(() => {});
+  }
+  $('capa').addEventListener('error', function () { this.src = LOGO; this.classList.add('logo'); });
+  atualizar();
+  setInterval(atualizar, 20000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
+})();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
    Página e dados: rede primeiro (sempre o conteúdo novo), com cópia para abrir offline.
    Imagens, CSS e JS: cache primeiro, atualizando em segundo plano.
    Ao mudar arquivos em /assets, troque o ?v= no index.html e a versão abaixo. */
-const VERSAO = 'novafm-v34';
+const VERSAO = 'novafm-v35';
 const BASICOS = ['/', '/assets/site.css?v=20261114b', '/assets/app.js?v=20261114b', '/img/logo-mark.webp', '/img/logo-nova.webp',
   '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
@@ -30,7 +30,8 @@ self.addEventListener('fetch', (e) => {
   if (u.origin !== location.origin) return;               // stream, Instagram, promoções: nunca passam pelo cache
   if (u.pathname.startsWith('/api/') || u.pathname.startsWith('/admin')) return; // ao vivo e painel: sempre da rede
 
-  if (req.mode === 'navigate') { e.respondWith(redePrimeiro(req, '/')); return; }
+  // cada página guarda a própria cópia (antes toda página era salva como '/', e a inicial podia abrir com outra)
+  if (req.mode === 'navigate') { e.respondWith(redePrimeiro(req, u.pathname === '/' || u.pathname === '/index.html' ? '/' : u.pathname)); return; }
   if (u.pathname.startsWith('/content/')) { e.respondWith(redePrimeiro(req, u.pathname)); return; }
 
   e.respondWith(caches.match(req).then((salvo) => {
