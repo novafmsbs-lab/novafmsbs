@@ -106,15 +106,12 @@
     const dentro = foto ? '<img src="' + esc(foto) + '" alt="" loading="lazy" width="112" height="112">' : esc(iniciais(nome));
     return '<span class="avatar ' + extraClasse + '" style="--ac:' + cor + '" title="' + esc(nome) + '">' + dentro + '</span>';
   }
-  // Arte própria de programa (sem música no ar): capa redonda do player e cartão "No ar" usam a quadrada; a grade, a original.
-  const ARTE_PROGRAMA = {
-    'a voz do brasil': { capa: '/img/programas/voz-do-brasil-capa.webp', arte: '/img/programas/voz-do-brasil.webp' },
-  };
-  const artePrograma = (s) => (s && ARTE_PROGRAMA[norm(s.programa)]) || null;
-  // Capa do player quando a música não tem capa própria: arte do site, senão a "Arte do programa" do painel.
-  const capaDoPrograma = (s) => { const a = artePrograma(s); return (a && a.capa) || (s && s.imagem) || null; };
+  // Capa do programa: a "Arte do programa" do painel; a do site só vale se a grade da plataforma não carregar.
+  const ARTE_PROGRAMA = { 'a voz do brasil': '/img/programas/voz-do-brasil-capa.webp' };
+  const capaDoPrograma = (s) => (s && (s.imagem || ARTE_PROGRAMA[norm(s.programa)])) || null;
+  const LOGO = '/img/logo-mark.webp';
 
-  function avatarLogo() { return '<span class="avatar logo"><img src="/img/logo-mark.webp" alt="" width="64" height="64"></span>'; }
+  function avatarLogo() { return '<span class="avatar logo"><img src="' + LOGO + '" alt="" width="64" height="64"></span>'; }
 
   function programaAgora() {
     const { dia, min } = agoraSP();
@@ -387,7 +384,8 @@
       musicaAtual = { t: titulo, a: artista, h: horaAgora(), ts: Date.now() };
     }
     musicaAtual.id = extra.id || null;
-    musicaAtual.capa = urlSegura(extra.capa) || null;
+    // capa_programa: a plataforma mandou a arte do programa porque a música não tem capa; o site põe a do programa sozinho
+    musicaAtual.capa = (!extra.capa_programa && urlSegura(extra.capa)) || null;
     musicaAtual.link = urlSegura(extra.link) || null;
     musicaAtual.fonte = extra.fonte || null;
     mostrarCapa(musicaAtual);
@@ -512,15 +510,15 @@
       const passou = hoje && ag.min >= fim;
       const oculto = recolher && (i < iAgora || i > iAgora + 3);
       const quem = nomesJuntos(s.apresentadores);
-      const arte = artePrograma(s);
-      const lado = (arte ? '<img class="prog-arte" src="' + arte.arte + '" alt="" width="96" height="64" loading="lazy">' : '') +
-        (agora ? '<span class="tag-agora">No ar</span>'
-          : (s.apresentadores || []).length ? '<span class="rostos">' + s.apresentadores.map((n) => avatar(n)).join('') + '</span>' : '');
+      const capa = capaDoPrograma(s);
       return '<li class="' + (agora ? 'agora' : passou ? 'passou' : '') + '"' + (oculto ? ' hidden' : '') + ' style="--ac:' + corPrograma(s) + '">' +
         '<span class="h">' + faixa(s) + '</span>' +
-        '<div class="p"><b>' + esc(s.programa) + '</b><span>' + (quem ? '<span class="quem">' + esc(quem) + '</span> · ' : '') + esc(s.descricao || '') + '</span></div>' +
-        (lado ? '<div class="lado">' + lado + '</div>' : '') + '</li>';
+        '<div class="p"><b>' + esc(s.programa) + (agora ? ' <span class="tag-agora">No ar</span>' : '') + '</b>' +
+        '<span>' + (quem ? '<span class="quem">' + esc(quem) + '</span> · ' : '') + esc(s.descricao || '') + '</span></div>' +
+        '<img class="prog-capa' + (capa ? '' : ' logo') + '" src="' + esc(capa || LOGO) + '" alt="" width="64" height="64" loading="lazy">' + '</li>';
     }).join('');
+    // capa que não carrega vira a logo, para a coluna continuar igual
+    $$('#grade .prog-capa').forEach((img) => img.addEventListener('error', () => { img.src = LOGO; img.classList.add('logo'); }, { once: true }));
     $('#gradeTudo').hidden = !recolher;
   }
   let gradeAberta = false;
@@ -542,9 +540,10 @@
     const quem = atual.apresentadores || [];
     $('#noAr').style.setProperty('--ac', cor);
     const primeiro = quem.find((n) => locutor(n)) || quem[0];
-    const arte = artePrograma(atual);
-    $('#noArAvatar').innerHTML = arte ? '<span class="avatar arte"><img src="' + arte.capa + '" alt="" width="64" height="64"></span>'
-      : primeiro ? avatar(primeiro) : avatarLogo();
+    // com locutor, a foto dele; sem locutor, a capa do programa; sem capa, a logo
+    const capa = capaDoPrograma(atual);
+    $('#noArAvatar').innerHTML = primeiro ? avatar(primeiro)
+      : capa ? '<span class="avatar arte"><img src="' + esc(capa) + '" alt="" width="64" height="64"></span>' : avatarLogo();
     $('#noArPrograma').textContent = atual.programa;
     $('#noArApresentador').textContent = quem.length ? 'com ' + nomesJuntos(quem) : (atual.descricao || 'Programação musical');
     $('#noArHorario').textContent = faixa(atual);

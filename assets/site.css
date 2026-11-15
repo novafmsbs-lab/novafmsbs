@@ -341,11 +341,9 @@ h2 em,.slogan em{font-style:normal;color:var(--laranja)}
 .grade .p span{font-size:var(--fs-sm);color:var(--txt-2)}
 .grade .p .quem{color:var(--txt);font-weight:600}
 .grade .tag-agora{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:var(--laranja);color:#1a0d00;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.grade .rostos{display:flex}
-.grade .rostos .avatar{width:34px;height:34px;font-size:var(--fs-xs);box-shadow:0 0 0 2px var(--bg)}
-.grade .rostos .avatar+.avatar{margin-left:-8px}
-.grade .lado{display:flex;align-items:center;gap:12px}
-.grade .prog-arte{display:block;width:96px;height:64px;border-radius:10px;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.grade .p .tag-agora{margin-left:8px;vertical-align:3px;padding:3px 9px;color:#1a0d00;font-size:var(--fs-xs)}
+.grade .prog-capa{display:block;width:64px;height:64px;border-radius:12px;object-fit:cover;background:#0b1d42;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.grade .prog-capa.logo{object-fit:contain;padding:10px}
 
 /* equipe */
 .equipe{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
@@ -618,9 +616,10 @@ body.pagina-interna{padding-bottom:env(safe-area-inset-bottom)}
   .locutor{padding:22px 12px 16px}
   .locutor .avatar{width:92px;height:92px;font-size:var(--fs-card)}
   .locutor h3{font-size:var(--fs-base)}
-  .grade li{grid-template-columns:76px 1fr;gap:12px;padding:14px 12px}
+  .grade li{grid-template-columns:64px 1fr 48px;gap:12px;padding:14px 12px}
   .grade li+li::before{left:12px;right:12px}
-  .grade .lado{grid-column:2;justify-self:start}
+  .grade .prog-capa{width:48px;height:48px;border-radius:10px}
+  .grade .prog-capa.logo{padding:7px}
   .grade .h{font-size:var(--fs-sm)}
   .volume{display:none}
   .sec-topo .abas{width:100%}
